@@ -20,17 +20,7 @@ const announcements = [
 ];
 
 const navLinks = [
-  // { name: "All Tiles", link: "/" },
-  // { name: "Floor", link: "/category/FLOOR" },
-  // { name: "Wall", link: "/category/WALL" },
-  // { name: "Bathroom", link: "/category/BATHROOM" },
-  // { name: "Kitchen", link: "/category/KITCHEN" },
-  // { name: "Living Room", link: "/category/LIVING ROOM" },
-  // { name: "Outdoor", link: "/category/OUTDOOR" },
-  // { name: "Parking", link: "/category/PARKING" },
-  // { name: "Ceramic", link: "/category/CERAMIC" },
-  // { name: "Stone", link: "/category/STONE" },
-  { name: "All Tiles", link: "/" },
+
   {
     name: "Shop By Effects",
     link: "/Effects",
@@ -99,7 +89,7 @@ function TopNavbar() {
       <div
         className="announcement-bar"
         style={{
-          maxHeight: showAnnouncement ? "0px" : "0px",
+          maxHeight: showAnnouncement ? "40px" : "0px",
           overflow: "hidden",
           transition: "max-height 0.2s cubic-bezier(0.2,0,0.1,1)",
           background: "#1b3a4b",
@@ -262,7 +252,7 @@ function TopNavbar() {
                 <NavLink
                   to={item.link}
                   className={({ isActive }) =>
-                    `inline-block px-4 py-3 text-[15px] leading-[1.2em] font-semibold uppercase tracking-wide no-underline transition-all duration-150 whitespace-nowrap border-b-2 ${isActive
+  `inline-block px-4 py-3 text-[15px] leading-[1.2em] font-normal uppercase tracking-wide no-underline transition-all duration-150 whitespace-nowrap border-b-2 ${isActive
                       ? "text-gray-900 border-gray-900"
                       : "text-gray-400 border-transparent group-hover:text-gray-600 group-hover:border-gray-300"
                     }`

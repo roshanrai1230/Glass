@@ -1,18 +1,19 @@
 import React, { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import ProductCard from "../components/ProductCard";
-import { HiOutlineAdjustments, HiChevronDown, HiX, HiChevronLeft, HiChevronRight } from "react-icons/hi";
+import {
+  HiOutlineAdjustments, HiChevronDown, HiX, HiChevronLeft, HiChevronRight,
+  HiOutlineUserGroup, HiOutlineRefresh, HiOutlineCube, HiOutlineShieldCheck
+} from "react-icons/hi";
 
-// ─── Style Chips ───────────────────────────────────────
-const styleChips = [
-  { label: "New Arrivals", color: "#e8c4a0" },
-  { label: "Subway", color: "#d9d5ce" },
-  { label: "Marble & Natural Stone", color: "#c5c0b8" },
-  { label: "Warm Colors", color: "#d4a573" },
-  { label: "Handmade Look", color: "#a8c5b8" },
-  { label: "Stone Look", color: "#9ba8a0" },
+// ─── Category Cards ────────────────────────────────────
+const categoryCards = [
+  { label: "KITCHEN & BACKSPLASH", image: "https://www.roccia.com/cdn/shop/files/Cianni_Residence_-_Kitchen_Banner.jpg?v=1727103735&width=800", value: "KITCHEN" },
+  { label: "BATHROOM & SHOWER", image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80", value: "BATHROOM" },
+  { label: "WALL TILE", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=600&q=80", value: "WALL" },
+  { label: "FLOOR TILE", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80", value: "FLOOR" },
 ];
 
 // ─── Categories ───────────────────────────────────────
@@ -71,7 +72,6 @@ export default function HomePage() {
   const navigate = useNavigate();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [activeChip, setActiveChip] = useState(null);
   const [activeCategory, setActiveCategory] = useState(null);
   const [openFilter, setOpenFilter] = useState(null);
   const [activeFilters, setActiveFilters] = useState({});
@@ -96,14 +96,6 @@ export default function HomePage() {
   // 1. Category Filter
   if (activeCategory) {
     filteredProducts = filteredProducts.filter(p => p.category?.toUpperCase() === activeCategory);
-  }
-
-  // 2. Style Chip Filter (Bonus)
-  if (activeChip) {
-    filteredProducts = filteredProducts.filter(p => {
-      const searchStr = `${p.name} ${p.description || ""}`.toLowerCase();
-      return searchStr.includes(activeChip.toLowerCase().split(' ')[0]);
-    });
   }
 
   // 3. Dropdown Filters (Size, Finish)
@@ -263,98 +255,123 @@ export default function HomePage() {
       </section>
 
       {/* ══════════════════════════════════════════ */}
-      {/* STYLE CHIPS                               */}
+      {/* CATEGORY IMAGE CARDS                      */}
       {/* ══════════════════════════════════════════ */}
-      <section className="mt-8 px-4 md:px-8">
-        <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-none [&::-webkit-scrollbar]:hidden">
-          {styleChips.map((chip) => (
+      <section className="mt-10 w-full px-2 md:px-6 lg:px-10">
+        <div className="text-center mb-6 md:mb-8">
+          <h2 className="text-2xl md:text-3xl font-black tracking-widest uppercase text-gray-900">Explore Top Categories</h2>
+          <p className="text-gray-500 text-sm mt-2">The materials and finishes you’re looking for.</p>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-10">
+          {categoryCards.map((card) => (
             <button
-              key={chip.label}
-              onClick={() => setActiveChip(activeChip === chip.label ? null : chip.label)}
-              className={`shrink-0 flex flex-col items-center gap-2 focus:outline-none group transition-all`}
+              key={card.label}
+              onClick={() => {
+                setActiveCategory(card.value);
+                document.getElementById('product-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="flex flex-col items-start gap-3 group focus:outline-none w-full text-left"
             >
-              <div
-                className={`w-16 h-16 rounded-none transition-all duration-200 ${activeChip === chip.label
-                  ? "ring-2 ring-gray-900 ring-offset-2 scale-105"
-                  : "hover:scale-105"
-                  }`}
-                style={{ backgroundColor: chip.color }}
-              />
-              <span
-                className={`text-[11px] font-semibold whitespace-nowrap transition-colors ${activeChip === chip.label ? "text-gray-900" : "text-gray-500 group-hover:text-gray-800"
-                  }`}
-              >
-                {chip.label}
+              <div className="w-full aspect-[4/3] overflow-hidden bg-gray-100">
+                <img
+                  src={card.image}
+                  alt={card.label}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <span className="text-[12px] md:text-[13px] font-bold text-gray-900 tracking-wider">
+                {card.label}
               </span>
             </button>
           ))}
         </div>
       </section>
 
+
+
       {/* ══════════════════════════════════════════ */}
-      {/* EXPLORE TOP CATEGORIES (SLIDER)           */}
+      {/* PROMO BANNER: GET 5 SAMPLES FOR $5        */}
       {/* ══════════════════════════════════════════ */}
-      <section className="mt-14 px-4 md:px-8 bg-gray-100 py-12 border-y border-gray-200">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl md:text-3xl font-black tracking-widest uppercase text-gray-900">Explore Top Categories</h2>
-          <p className="text-gray-400 text-sm mt-2">The materials and finishes you're looking for.</p>
+      <section className="w-full mt-10 md:mt-16 flex flex-col md:flex-row bg-[#f7f7f7]">
+        <div className="w-full md:w-1/2 min-h-[300px] md:min-h-[440px] relative overflow-hidden">
+          <img
+            src="/images/samples.webp"
+            alt="Curated Tile Samples"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
         </div>
-
-        <div className="relative group">
-          {/* Left Arrow */}
+        <div className="w-full md:w-1/2 flex flex-col justify-center items-start px-8 py-14 md:px-16 lg:px-24">
+          <h2 className="text-[28px] md:text-[36px] font-normal text-gray-900 mb-4 tracking-tight">
+            GET 5 SAMPLES FOR $5
+          </h2>
+          <p className="text-gray-700 text-[14px] md:text-[15px] mb-8 max-w-[420px] leading-relaxed">
+            Visualize it in your space with samples. You can pick your own or order a curated bundle.
+          </p>
           <button
-            onClick={() => document.getElementById('cat-slider').scrollBy({ left: -320, behavior: 'smooth' })}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 bg-white border border-gray-200 shadow-lg rounded-none p-2.5 hover:bg-gray-50 transition-all opacity-0 group-hover:opacity-100"
+            onClick={() => {
+              navigate('/Shop By Sample');
+              window.scrollTo(0, 0);
+            }}
+            className="border border-gray-900 text-gray-900 bg-transparent px-8 py-3 text-xs md:text-[13px] font-bold tracking-widest hover:bg-gray-900 hover:text-white transition-colors duration-300 uppercase"
           >
-            <HiChevronLeft className="text-xl text-gray-700" />
-          </button>
-
-          {/* Slider */}
-          <div
-            id="cat-slider"
-            className="flex gap-3 overflow-x-auto pb-2 scrollbar-none [&::-webkit-scrollbar]:hidden scroll-smooth"
-          >
-            {[
-              { label: "Kitchen", image: "https://www.roccia.com/cdn/shop/files/Cianni_Residence_-_Kitchen_Banner.jpg?v=1727103735&width=800", value: "KITCHEN" },
-              { label: "Bathroom & Shower", image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80", value: "BATHROOM" },
-              { label: "Wall Tile", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=600&q=80", value: "WALL" },
-              { label: "Floor Tile", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80", value: "FLOOR" },
-              { label: "Living Room", image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80", value: "LIVING ROOM" },
-              { label: "Outdoor", image: "https://images.unsplash.com/photo-1558002038-1055907ede4d?w=600&q=80", value: "OUTDOOR" },
-              { label: "Bedroom", image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80", value: "BEDROOM" },
-              { label: "Parking", image: "https://images.unsplash.com/photo-1590736704728-f4730bb30770?w=600&q=80", value: "PARKING" },
-            ].map((cat) => (
-              <button
-                key={cat.label}
-                onClick={() => {
-                  setActiveCategory(cat.value);
-                  document.getElementById('product-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-                className="relative shrink-0 w-[220px] md:w-[260px] aspect-[3/4] rounded-none group/card overflow-hidden bg-gray-100"
-              >
-                <img
-                  src={cat.image}
-                  alt={cat.label}
-                  className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent group-hover/card:from-black/60 transition-colors duration-300" />
-                <div className="absolute bottom-0 left-0 p-4">
-                  <p className="text-white text-xs font-black uppercase tracking-widest drop-shadow-lg">{cat.label}</p>
-                </div>
-              </button>
-            ))}
-          </div>
-
-          {/* Right Arrow */}
-          <button
-            onClick={() => document.getElementById('cat-slider').scrollBy({ left: 320, behavior: 'smooth' })}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 bg-white border border-gray-200 shadow-lg rounded-none p-2.5 hover:bg-gray-50 transition-all opacity-0 group-hover:opacity-100"
-          >
-            <HiChevronRight className="text-xl text-gray-700" />
+            ORDER SAMPLES
           </button>
         </div>
       </section>
 
+      {/* ══════════════════════════════════════════ */}
+      {/* INFO FOOTER SECTION                       */}
+      {/* ══════════════════════════════════════════ */}
+      <section className="w-full bg-white py-16 px-6 md:px-12 lg:px-20 mt-10">
+        <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+          {/* Trade Program */}
+          <div className="flex flex-col items-start md:items-start text-left">
+            <div className="flex items-center gap-2 mb-3">
+              <HiOutlineUserGroup className="text-2xl text-gray-800" />
+              <h2 className="text-sl tracking-widest text-gray-900 uppercase">PROFESSIONAL PROGRAM</h2>
+            </div>
+            <p className="text-gray-500 text-[13px] leading-relaxed">
+              <Link to="/login" className="underline hover:text-gray-900">Sign in</Link> to your trade account or <Link to="/apply" className="underline hover:text-gray-900">apply today</Link> for tailored pricing, unlimited samples, and more.
+            </p>
+          </div>
+
+          {/* Expert Design Services */}
+          <div className="flex flex-col items-start md:items-start text-left">
+            <div className="flex items-center gap-2 mb-3">
+              <HiOutlineRefresh className="text-2xl text-gray-800" />
+              <h2 className="text-sl tracking-widest text-gray-900 uppercase">365 DAY RETURNS</h2>
+            </div>
+            <p className="text-gray-500 text-[13px] leading-relaxed">
+              Our Design Consultants help bring your project to life. And it's all complimentary.
+            </p>
+          </div>
+
+          {/* Get Inspired */}
+          <div className="flex flex-col items-start md:items-start text-left">
+            <div className="flex items-center gap-2 mb-3">
+              <HiOutlineCube className="text-2xl text-gray-800" />
+              <h2 className="text-sl tracking-widest text-gray-900 uppercase">PALLET PACKAGING</h2>
+            </div>
+            <p className="text-gray-500 text-[13px] leading-relaxed">
+              Browse <Link to="/lookbook" className="underline hover:text-gray-900">The Lookbook</Link> and see how customers are styling our products in real life.
+            </p>
+          </div>
+
+          <div className="flex flex-col items-start md:items-start text-left">
+            <div className="flex items-center gap-2 mb-3">
+              <HiOutlineShieldCheck className="text-2xl text-gray-800" />
+              <h2 className="text-sl tracking-widest text-gray-900 uppercase">Warranty Card</h2>
+            </div>
+            <p className="text-gray-500 text-[13px] leading-relaxed">
+              Browse <Link to="/lookbook" className="underline hover:text-gray-900">The Lookbook</Link> and see how customers are styling our products in real life.
+            </p>
+          </div>
+
+
+
+        </div>
+      </section>
 
       {/* ══════════════════════════════════════════ */}
       {/* CATEGORY PILLS                            */}

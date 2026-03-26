@@ -38,11 +38,19 @@ const Footer = () => {
             CÉRÀGRÈS <span className="text-blue-600">LUXE</span>
           </h2>
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Premium quality wall and floor tiles with world-class designs. Transforming your dream spaces since 2010.
+            Ceragres Ceramics Private Limited
+
+            7th & 8th Floor, Mascots, Times Square Building,
+
+            Western Expressway Highway, Andheri (EAST),
+
+            Mumbai, Maharashtra (INDIA)- 400069
+
+            touch [ at ] ceragresceramics [ dot ] com
           </p>
 
           {/* Contact Info */}
-          <div className="space-y-2.5 mb-6">
+          {/* <div className="space-y-2.5 mb-6">
             <p className="flex items-center gap-2.5 text-gray-400 text-sm">
               <HiOutlinePhone className="text-blue-600 shrink-0 text-base" />
               1800-123-4567 (Toll Free)
@@ -55,10 +63,10 @@ const Footer = () => {
               <HiOutlineLocationMarker className="text-blue-600 shrink-0 text-base" />
               New Delhi, India — 110001
             </p>
-          </div>
+          </div> */}
 
           {/* Social Links */}
-          <div className="flex gap-3">
+          {/* <div className="flex gap-3">
             {[
               { Icon: FaFacebookF, href: "#" },
               { Icon: FaInstagram, href: "#" },
@@ -74,7 +82,7 @@ const Footer = () => {
                 <Icon className="text-sm" />
               </a>
             ))}
-          </div>
+          </div> */}
         </div>
 
         {/* Quick Links */}
@@ -84,12 +92,13 @@ const Footer = () => {
           </h3>
           <ul className="space-y-3">
             {[
-              ["Home", "/"],
-              ["About Us", "/about"],
-              ["Products", "/products"],
-              ["Contact", "/contact"],
-              ["Careers", "/careers"],
-              ["Admin Panel", "/admin/login"],
+              ["SHOP BY EFFECTS", "/"],
+              ["SHOP BY FORMATS", "/"],
+              ["SHOP BY COLOURS", "/"],
+              ["SHOP BY COLLECTIONS", "/"],
+              ["SHOP BY SAMPLES", "/"],
+
+
             ].map(([label, href]) => (
               <li key={href}>
                 <a
@@ -107,19 +116,24 @@ const Footer = () => {
         </div>
 
         {/* Categories */}
-        <div>
+        <div className="lg:col-span-2">
           <h3 className="text-sm font-black uppercase tracking-widest text-white mb-5 pb-2 border-b border-white/10">
             Categories
           </h3>
-          <ul className="space-y-3">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-3">
             {[
-              ["Bathroom Tiles", "/"],
-              ["Kitchen Tiles", "/"],
-              ["Living Room", "/"],
-              ["Floor Tiles", "/"],
-              ["Wall Tiles", "/"],
-              ["Outdoor & Parking", "/"],
-              ["Bedroom Tiles", "/"],
+              ["Brand", "/"],
+              ["Company", "/"],
+              ["Collections", "/"],
+              ["Merchandising", "/"],
+              ["Download", "/"],
+              ["Warranty", "/"],
+              ["Samples", "/"],
+              ["International Presence", "/"],
+              ["Technology", "/"],
+              ["BIM", "/"],
+              ["Professional", "/"],
+              ["Get in touch", "/"],
             ].map(([label, href]) => (
               <li key={label}>
                 <a
@@ -136,52 +150,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Newsletter */}
-        <div>
-          <h3 className="text-sm font-black uppercase tracking-widest text-white mb-5 pb-2 border-b border-white/10">
-            Stay Updated
-          </h3>
-          <p className="text-gray-400 text-sm mb-5 leading-relaxed">
-            Subscribe for the latest tile collections, design inspiration and exclusive offers.
-          </p>
 
-          {subscribed ? (
-            <div className="bg-green-500/10 border border-green-500/30 rounded-none p-4 text-center">
-              <p className="text-green-400 font-bold text-sm">✓ You're subscribed!</p>
-              <p className="text-green-400/70 text-xs mt-1">Thanks for joining Ceragreslux.</p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubscribe} className="space-y-3">
-              <div className="relative">
-                <HiOutlineMail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-base" />
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email address"
-                  required
-                  className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-none text-sm text-white placeholder:text-gray-600 outline-none focus:border-blue-500/60 focus:bg-white/8 transition-all"
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-none text-sm transition-colors flex items-center justify-center gap-2"
-              >
-                Subscribe Now
-                <HiArrowRight />
-              </button>
-            </form>
-          )}
-
-          {/* Trust Badges */}
-          <div className="mt-6 flex gap-3 flex-wrap">
-            {["ISO Certified", "100% Original", "Pan India Delivery"].map((badge) => (
-              <span key={badge} className="text-[10px] font-bold text-gray-500 bg-white/5 border border-white/10 px-2.5 py-1 rounded-none uppercase tracking-wider">
-                {badge}
-              </span>
-            ))}
-          </div>
-        </div>
       </div>
 
       {/* Bottom Bar */}
@@ -190,13 +159,7 @@ const Footer = () => {
           <p className="text-xs text-gray-600 text-center">
             © 2025 Ceragreslux. All Rights Reserved. Crafted with ❤️ in India.
           </p>
-          <div className="flex gap-5">
-            {["Privacy Policy", "Terms of Use", "Sitemap"].map((link) => (
-              <a key={link} href="#" className="text-xs text-gray-600 hover:text-gray-400 transition-colors">
-                {link}
-              </a>
-            ))}
-          </div>
+
         </div>
       </div>
 
